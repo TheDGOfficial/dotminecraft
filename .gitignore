@@ -13,10 +13,11 @@ downloads
 command_history.txt
 logs
 
-# This stores the backpack preview cache
+# These store the backpack preview cache
 # No need to track it as it updates every time you open a backpack
 # Losing the cache would only mean it will re-gen it the next time you open the backpack
 config/skyblocker/backpack-preview
+config/darkutils/backpack-preview
 
 # Similarly, it's for the equipment preview
 config/skyblocker/equipment

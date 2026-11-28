@@ -381,7 +381,7 @@
       "leapMessage": "Leaped to [name]!"
     },
     "puzzleSolvers": {
-      "solveTicTacToe": true,
+      "solveTicTacToe": false,
       "solveThreeWeirdos": false,
       "creeperSolver": false,
       "waterboardOneFlow": false,
@@ -390,7 +390,7 @@
       "blazeSolver": false,
       "solveBoulder": false,
       "solveIceFill": false,
-      "solveSilverfish": true,
+      "solveSilverfish": false,
       "solveTrivia": false,
       "solveTeleportMaze": false
     },

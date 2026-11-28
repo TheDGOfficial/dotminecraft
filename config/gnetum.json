@@ -2,6 +2,9 @@
   "enabled": {
     "value": "ON"
   },
+  "autoDisable": {
+    "value": "ON"
+  },
   "showHudFps": {
     "value": "OFF"
   },
@@ -21,11 +24,6 @@
       }
     },
     "misc_overlays": {
-      "enabled": {
-        "value": "AUTO"
-      }
-    },
-    "textures/misc/powder_snow_outline.png": {
       "enabled": {
         "value": "AUTO"
       }

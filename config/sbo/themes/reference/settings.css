@@ -276,10 +276,20 @@ body {
 .cfg-text { width: 160px; }
 .cfg-button { padding: 1px 8px; }
 
-.cfg-strings { display: flex; align-items: flex-start; gap: 2px; }
+.cfg-keybind { display: flex; align-items: center; gap: 2px; }
+.cfg-keybind-button { min-width: 80px; }
+.cfg-keybind-button.listening { color: var(--text-strong); }
+/* A warning, the key still works */
+.cfg-keybind-button.conflict { color: var(--toast-warning); border-color: var(--toast-warning); }
+.cfg-keybind-conflict { color: var(--toast-warning); padding: 0 2px; }
+
+.cfg-strings { display: flex; align-items: stretch; gap: 2px; }
 .cfg-textarea { width: 160px; }
-.cfg-strings-expand { padding: 0 4px; color: var(--subtle); background-color: transparent; border-color: transparent; }
-.cfg-strings-expand:hover { color: var(--text-strong); background-color: var(--tint); }
+/* The icons next to the field, spread over its height */
+.cfg-strings-actions { display: flex; flex-direction: column; justify-content: space-between; }
+.cfg-strings-action { display: flex; align-items: center; justify-content: center; padding: 2px; color: var(--subtle); background-color: transparent; border-color: transparent; }
+.cfg-strings-action:hover { color: var(--text-strong); background-color: var(--tint); }
+.cfg-strings-icon { width: 8px; height: 8px; }
 
 /* The big editor of a multi-line setting, over the whole window */
 .cfg-editor {
@@ -298,6 +308,14 @@ body {
 .cfg-editor-title { flex-grow: 1; min-width: 0; font-weight: bold; color: var(--title); }
 .cfg-editor-done { padding: 1px 8px; }
 .cfg-editor-text { flex-grow: 1; min-height: 0; }
+
+/* Asked before a use at your own risk setting is turned on */
+.cfg-warning { width: min(90vw, 260px); padding: 8px; background-color: var(--bg); border: 1px solid var(--bad-border); border-radius: 6px; }
+.cfg-warning-title { font-weight: bold; color: var(--bad); margin-bottom: 4px; }
+.cfg-warning-text { color: var(--subtle); margin-bottom: 6px; }
+.cfg-warning-buttons { display: flex; gap: 4px; justify-content: flex-end; margin-top: 2px; }
+.cfg-warning-accept { color: var(--text-strong); background-color: var(--danger); border-color: var(--danger); }
+.cfg-warning-accept:hover { background-color: var(--bad); border-color: var(--bad); }
 
 .cfg-new-actions { display: flex; gap: 4px; margin: 4px 0 6px 0; }
 .cfg-results-info { margin: 4px 0; color: var(--muted); font-size: 7px; }

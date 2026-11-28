@@ -6,7 +6,7 @@ version = 3
 #        min(
 #            if( is_smt_probably_enabled,
 #                cores,
-#                cores - 1
+#                max((cores * 0.75) - 1, cores - 4)
 #            )  - if(is_client, 1, 0),
 #            ( ( mem_gb - (if(is_client, 1.0, 0.5)) ) * 3.0 )
 #        )
@@ -37,12 +37,12 @@ globalExecutorParallelism = "default"
 #   FreeBSD: priority=6
 # - LOWER
 #   Linux: SCHED_BATCH, nice=5, prefers efficiency cores if available
-#   Windows: Lowest priority, enable power throttling
+#   Windows: Lowest priority
 #   MacOS: priority=23
 #   FreeBSD: priority=3
 # - LOWEST
 #   Linux: SCHED_BATCH, nice=12, prefers efficiency cores if available
-#   Windows: Idle priority, enable power throttling
+#   Windows: Idle priority
 #   MacOS: priority=15
 #   FreeBSD: priority=0
 # 
@@ -62,6 +62,13 @@ threadPoolPriorityPreset = "default"
 # - Windows 8 or newer
 # 
 applyBoostingForRenderThread = "default"
+# ================================================================
+# (Default: true) Whether to run select client tasks on our executor
+# This currently includes client chunk build tasks
+# 
+# This may help reduce overutilization issues on client
+# 
+runSelectClientTasksOnExecutor = "default"
 
 [fixes]
 	# ================================================================

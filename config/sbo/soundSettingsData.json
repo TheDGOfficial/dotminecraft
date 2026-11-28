@@ -23,6 +23,8 @@
   "chimVolume": 1.0,
   "bfSound": "yippee_jazz.ogg",
   "bfVolume": 1.0,
+  "lootingSound": "",
+  "lootingVolume": 1.0,
   "coreSound": "yippee_jazz.ogg",
   "coreVolume": 1.0,
   "stingerSound": "yippee_jazz.ogg",

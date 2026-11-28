@@ -1,6 +1,6 @@
 {
     // The version of the config file. Do not change this unless you know what you are doing.
-    "rconfig:version": 1,
+    "rconfig:version": 2,
     "Burrows": {
         // Subs switched off in the settings, their on/off settings count as off.
         "sbo:disabledSubs": [],
@@ -20,8 +20,13 @@
         "showArrowSubGuesses": true,
         // Shows "Possible" text on sub guesses in addition to the block highlight. Might increase visual clutter in exchange of making sub guesses more visible.
         "showTextOnSubGuess": true,
-        // Shows a title to use spade when the burrow chain is complete and there's no more guesses or burrows at least 90 blocks nearby, which will usually point to a new Start burrow to hold up your concurrent chains. Recommended to keep it enabled.
+        // Shows a title to use spade when the burrow chain is complete and there's no guess or burrow within Chain End Title Distance, which will usually point to a new Start burrow to hold up your concurrent chains. Recommended to keep it enabled.
         "showTitleWhenChainEnds": true,
+        /*
+         * The Use Spade title only shows if no guess or burrow is within this many blocks of you when a chain ends. Lower shows it more often, 0 always shows it.
+         * Range: 0 - 150
+         */
+        "chainEndTitleDistance": 90,
         // Shows a title to use spade when the arrow guess fails to solve the next burrow's block from the arrow particles. This might sometimes show wrongfully even if a later attempt of the solver succeeded and added a waypoint. Recommended to keep it disabled, as the title is useless most of the time, since arrow guess automatically runs again next tick when particles are handled again.
         "showTitleWhenFailure": true,
         // Gives the last burrow of a chain its own color, also while it is still a spade or arrow guess. Known once you dig the burrow before it.
@@ -37,14 +42,14 @@
         "ongoingChainsDisplay": true,
         // Only shows Pending Start and Active waypoint amount, never showing internal state mismatch issues aimed at users that want to troubleshoot/debug mod issues.
         "simpleChainsOverlayMode": false,
-        // When you finish a chain and using your spade there finds no new chain, it shows a location within your specified distance from your last burrow to stand and use spade for new chain discovery. Works with any amount of chains you have. The guess line to spade guess locations is prioritized over any other burrow type. Spade guess locations can be 5 blocks further than your set limit per chain you lose.
+        // When you finish a chain and using your spade there finds no new chain, shows the best place within Optimizer Detour of your last burrow to use it again. Works with any number of chains. The guess line goes to this place before any burrow. It can be up to 5 blocks farther for every chain you have under 7.
         "spadeGuessOptimizer": true,
         /*
          * How many blocks away from the chain's last burrow you're willing to go for a place to use your spade.
          * Range: 10 - 150
          */
         "optimizerDetour": 35,
-        // After starting your game, a lobby swap or /sboclearburrows, shows places across the hub to use your spade until you discover 7 chains. The guess line and warp key go to them during the process until 3 spade guesses in a row fail to discover a new chain, which then the feature stops and redirects you to your guess burrows.
+        // After starting your game or /sboclearburrows, shows places across the hub to use your spade until you discover 7 chains. The guess line and warp key go to them during the process until 3 spade guesses in a row fail to discover a new chain, which then the feature stops and redirects you to your guess burrows.
         "lookForMaxChains": true,
         /*
          * Color of the place to stand and use your spade to find a new chain.
@@ -163,7 +168,7 @@
         "sbo:disabledSubs": [],
         /*
          * Select the warps you want to be able to warp to with the guess and inquisitor warp keys.
-         * Valid Values: castle, wizard, crypt, stonks, da, taylor, museum
+         * Valid Values: castle, wizard, da, stonks, taylor, museum, crypt
          */
         "allowedWarps": [
             "castle",
@@ -201,7 +206,10 @@
          * Valid Values: inq, manticore, king, sphinx
          */
         "ShareMobs": [
-            "inq"
+            "inq",
+            "manticore",
+            "king",
+            "sphinx"
         ],
         // Create a waypoint when someone in your party shares a rare mob. (King, Manti, Sphinx, Inq)
         "receiveRareMob": true,
@@ -210,7 +218,10 @@
          * Valid Values: inq, manticore, king, sphinx
          */
         "ReceiveMobs": [
-            "inq"
+            "inq",
+            "manticore",
+            "king",
+            "sphinx"
         ],
         // Create a waypoint when finding a rare mob entity in a loaded chunk automatically. (King, Manti, Sphinx, Inq)
         "scanWorldForRareMob": true,
@@ -309,7 +320,7 @@
         "cocoonTitle": true,
         /*
          * Helps you solve the sphinx riddle by showing you the answer choices in chat and it automatically clicks the correct one for you when you click anywhere while the chat is open.
-         * Theres also the option to us a keybind in the mc keybinds menu but §c⚠ USE AT YOUR OWN RISK ⚠
+         * Theres also the option to use a key in the Keybinds category but §c⚠ USE AT YOUR OWN RISK ⚠
          */
         "sphinxSolver": true
     },
@@ -324,6 +335,8 @@
          * Valid Values: off, total, event, session
          */
         "lootTracker": "session",
+        // Shows Diana Loot playtime in hours and minutes for durations under a week.
+        "lootPlaytimeInHours": false,
         /*
          * Shows your Diana mob kills, /sboguis to move the overlay.
          * §bNOTE!: You can interact with the tracker in the inventory!!!§r
@@ -467,6 +480,10 @@
         "customBrainFoodMessage": [
             ""
         ],
+        // {since}: sphinx it took to drop the Looting 7 book.
+        "customLootingMessage": [
+            ""
+        ],
         // {since}: kings it took to drop the wool.
         "customShimmeringWoolMessage": [
             ""
@@ -475,7 +492,7 @@
         "medalEnabled": false,
         /*
          * The drops that save a Medal clip.
-         * Valid Values: chimera, shimmering_wool, brain_food, minos_relic, manti_core, fateful_stinger, daedalus_stick, braided_griffin_feather, mythological_dye, myth_the_fish, crown_of_greed, hilt_of_revelations, washed_up_souvenir, dwarf_turtle_shelmet, crochet_tiger_plushie, antique_remedies, cretan_urn
+         * Valid Values: chimera, shimmering_wool, brain_food, looting_7, minos_relic, manti_core, fateful_stinger, daedalus_stick, braided_griffin_feather, mythological_dye, myth_the_fish, crown_of_greed, hilt_of_revelations, washed_up_souvenir, dwarf_turtle_shelmet, crochet_tiger_plushie, antique_remedies, cretan_urn
          */
         "medalClips": [],
         /*
@@ -492,6 +509,8 @@
     "General": {
         // Subs switched off in the settings, their on/off settings count as off.
         "sbo:disabledSubs": [],
+        // Temporarily switches off boolean settings and modes with an Off option. Turn it off to resume using your saved settings.
+        "toggleEverythingOff": false,
         // New features that would be on right after an update start switched off instead. What's New at the top of the settings lists them, with what they do, so you can turn on the ones you want.
         "disableNewSettings": false,
         // Tracks the number of bobbers near you /sboguis to move the overlay.
@@ -509,6 +528,15 @@
         "assumeMuted": false,
         // Announces on screen when you drop a phoenix pet.
         "phoenixAnnouncer": true,
+        // While you hold right click with an Aspect of the Void, it is used every few ticks (set below) instead of Minecraft's default of every 4 ticks. Never faster than spam clicking and it stops when you let go. Easier on your hand. Idea from Nopo Mod. §c⚠ USE AT YOUR OWN RISK ⚠
+        "fastAotv": false,
+        /*
+         * Ticks between uses while holding right click (20 ticks = 1 second): 2 is 10 uses a second, about spam clicking, 4 is Minecraft's default.
+         * Range: 2 - 4
+         */
+        "fastAotvDelay": 3,
+        // Now and then a use takes a tick more or less than the delay above, so the pace isn't perfectly even. 2 ticks then is about 9-10 uses a second, 3 about 6-7. Never faster than 2 ticks. Does nothing on 4 ticks, Minecraft's default.
+        "fastAotvJitter": false,
         // Disables the SBO Achievements. Note that, internally your achievements will still be tracked and unlocked, just that you won't be notified in chat, via a title, and a sound, when one unlocks, if this option is enabled.
         "disableAchievements": false,
         // Shows the SBO Achievements button in the pause menu.
@@ -527,6 +555,38 @@
         "chunkCacheRenderHubIslandOnly": false,
         // Only runs the Chunk Cache while your render distance is higher than the server's (Hypixel: 8). Below that it only helps right after switching lobbies, so this saves a bit of performance.
         "chunkCacheAboveServerOnly": false
+    },
+    "Keybinds": {
+        // Subs switched off in the settings, their on/off settings count as off.
+        "sbo:disabledSubs": [],
+        // Warps to the closest warp to your guess or burrow, see the Warps category for which warps.
+        "guessWarpKey": "key.keyboard.f",
+        // Warps to the closest warp to the last shared rare mob.
+        "rareMobWarpKey": "key.keyboard.r",
+        // Warps to the rare mob if there is one, otherwise to the guess.
+        "generalWarpKey": "key.keyboard.unknown",
+        // Sends your coordinates in the current chat.
+        "sendCoordsKey": "key.keyboard.home",
+        // Clicks the correct sphinx answer. §c⚠ USE AT YOUR OWN RISK ⚠
+        "sphinxSolverKey": "key.mouse.left",
+        // Removes every rare mob and world waypoint.
+        "clearRareMobWorldWaypointsKey": "key.keyboard.delete",
+        // In the /loadouts menu, the keys below equip the loadouts on the current page and change the page. Locked and not yet customized loadouts are skipped. Only work in that menu, so they can share keys with the hotbar.
+        "loadoutKeybinds": false,
+        "loadoutNextPageKey": "key.keyboard.unknown",
+        "loadoutPreviousPageKey": "key.keyboard.unknown",
+        "loadout1": "key.keyboard.unknown",
+        "loadout2": "key.keyboard.unknown",
+        "loadout3": "key.keyboard.unknown",
+        "loadout4": "key.keyboard.unknown",
+        "loadout5": "key.keyboard.unknown",
+        "loadout6": "key.keyboard.unknown",
+        "loadout7": "key.keyboard.unknown",
+        "loadout8": "key.keyboard.unknown",
+        "loadout9": "key.keyboard.unknown",
+        "loadout10": "key.keyboard.unknown",
+        "loadout11": "key.keyboard.unknown",
+        "loadout12": "key.keyboard.unknown"
     },
     "Party Commands": {
         // Enables !w, !warp command.
@@ -573,6 +633,8 @@
         "repeatableAchie": true,
         // On the Alpha Network, trackers, stats, achievements and past events use their own copy (made from your main data the first time), so testing there never changes your real data. Cloud sync and backups pause while it is in use. Default enabled.
         "separateAlphaData": true,
+        // While SBO collects them, sends the blocks you dug a burrow from to the SBO server, which counts them per block for a map of where burrows spawn. Only the block is sent, nothing about you is stored. Default enabled.
+        "sendBurrowSpots": true,
         // Shows the lootshare display without a party and on rare mobs you spawned yourself, for testing.
         "lootshareDisplayTest": false
     }

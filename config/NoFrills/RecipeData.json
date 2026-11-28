@@ -258,5 +258,14 @@
         "BEJEWELED_HANDLE": 2
       }
     }
+  ],
+  "CATACOMBS_GOBBLER": [
+    {
+      "quantity": 1,
+      "items": {
+        "WITHER_CATALYST": 14,
+        "DEVOURER": 1
+      }
+    }
   ]
 }

@@ -27,17 +27,17 @@
   },
   {
     "name": "Melody Message",
-    "enabled": false,
+    "enabled": true,
     "settings": {
-      "Melody Progress": false,
+      "Melody Progress": true,
       "Melody Send Coords": false,
       "Progress GUI": {
-        "x": 10,
-        "y": 10,
+        "x": 4,
+        "y": 50,
         "scale": 2.0,
-        "enabled": false
+        "enabled": true
       },
-      "Show Player": "NONE",
+      "Show Player": "CLASS_AND_NAME",
       "Keybind": "key.keyboard.unknown"
     }
   },
@@ -78,8 +78,8 @@
       "DungeonF6": {},
       "DungeonF7": {
         "§2Blood Open": 21.674,
-        "§bBlood Clear": 54.12,
-        "§dPortal Entry": 3.64,
+        "§bBlood Clear": 51.161,
+        "§dPortal Entry": 3.481,
         "§5Maxor": 18.865,
         "§3Storm": 46.957,
         "§6Terminals": 83.678,
@@ -1094,6 +1094,17 @@
       "Ice Fill Solver": true,
       "Ice Fill Color": "#FF55FFFF",
       "Use Optimized Patterns": false,
+      "Tic Tac Toe Solver": true,
+      "Safe Move Color": "#55FF55FF",
+      "Losing Move Color": "#FF5555FF",
+      "Tic Tac Toe Prediction": true,
+      "AI Move Color": "#AA00AAFF",
+      "Next Move Color": "#FFFF55FF",
+      "Simple Mode": false,
+      "Prevent Miss Click": true,
+      "Ice Path Solver": true,
+      "Next Segment Color": "#55FF55FF",
+      "Segments Color": "#FF5555FF",
       "Blaze Solver": true,
       "Blaze Solver Next Line": true,
       "Blaze Solver Line": 2,
@@ -1135,7 +1146,7 @@
         "Boulder": 3.615,
         "Ice Fill": 25.028,
         "Higher Blaze": 16.41,
-        "Creeper Beams": 15.455,
+        "Creeper Beams": 12.207,
         "Lower Blaze": 12.722,
         "Quiz": 26.305
       }

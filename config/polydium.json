@@ -12,6 +12,7 @@
 	"hideTitleFade": true,
 	"spriteMipRelease": true,
 	"particleTickOverlap": true,
+	"glIndirectTerrain": true,
 	"earlyAcquire": true,
 	"parallelBlockStateCache": true,
 	"backgroundVertexCopy": true,

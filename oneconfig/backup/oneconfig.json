@@ -33,6 +33,13 @@
 	"rememberLastPage": 1,
 	"uiSoundVolume": 100.0,
 	"enableUIClickSounds": true,
+	"hudShortcutsAltKeybind": {
+		"class": "org.polyfrost.oneconfig.api.ui.v1.keybind.OneConfigKeybind",
+		"keyCodes": [
+			"key.keyboard.slash"
+		],
+		"mods": 2
+	},
 	"hudRedoKeybind": {
 		"class": "org.polyfrost.oneconfig.api.ui.v1.keybind.OneConfigKeybind",
 		"keyCodes": [
@@ -72,6 +79,13 @@
 		],
 		"mods": 2
 	},
+	"minimalMenuKeybind": {
+		"class": "org.polyfrost.oneconfig.api.ui.v1.keybind.OneConfigKeybind",
+		"keyCodes": [
+			"key.keyboard.backslash"
+		]
+	},
+	"animateSearchResults": false,
 	"showFirstLaunchMessage": true,
 	"hudLockKeybind": {
 		"class": "org.polyfrost.oneconfig.api.ui.v1.keybind.OneConfigKeybind",
@@ -118,6 +132,12 @@
 		"class": "org.polyfrost.oneconfig.api.ui.v1.keybind.OneConfigKeybind",
 		"keyCodes": [
 			"key.keyboard.delete"
+		]
+	},
+	"hudShortcutsKeybind": {
+		"class": "org.polyfrost.oneconfig.api.ui.v1.keybind.OneConfigKeybind",
+		"keyCodes": [
+			"key.keyboard.f1"
 		]
 	},
 	"hudCutKeybind": {

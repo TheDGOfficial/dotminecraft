@@ -11,6 +11,9 @@
 	},
 	"uiSoundVolume": 100.0,
 	"enableUIClickSounds": true,
+	"hudShortcutsAltKeybind": {
+		"class": "org.polyfrost.oneconfig.api.ui.v1.keybind.OneConfigKeybind"
+	},
 	"oneConfigKeybind": {
 		"class": "org.polyfrost.oneconfig.api.ui.v1.keybind.OneConfigKeybind"
 	},
@@ -25,6 +28,7 @@
 	"enableUIMusicDucking": true,
 	"guiOpenAnimation": true,
 	"hudEditorTourSeen": false,
+	"animateSearchResults": false,
 	"hudLockKeybind": {
 		"class": "org.polyfrost.oneconfig.api.ui.v1.keybind.OneConfigKeybind"
 	},
@@ -39,11 +43,7 @@
 	},
 	"glowOpacity": 25.0,
 	"searchKeybind": {
-		"class": "org.polyfrost.oneconfig.api.ui.v1.keybind.OneConfigKeybind",
-		"keyCodes": [
-			"key.keyboard.f"
-		],
-		"mods": 2
+		"class": "org.polyfrost.oneconfig.api.ui.v1.keybind.OneConfigKeybind"
 	},
 	"hudDeleteKeybind": {
 		"class": "org.polyfrost.oneconfig.api.ui.v1.keybind.OneConfigKeybind"
@@ -78,6 +78,9 @@
 	"hudCopyKeybind": {
 		"class": "org.polyfrost.oneconfig.api.ui.v1.keybind.OneConfigKeybind"
 	},
+	"minimalMenuKeybind": {
+		"class": "org.polyfrost.oneconfig.api.ui.v1.keybind.OneConfigKeybind"
+	},
 	"showFirstLaunchMessage": false,
 	"enableUIMenuSounds": true,
 	"showOpeningPageAnimation": false,
@@ -88,5 +91,8 @@
 		"class": "org.polyfrost.oneconfig.api.ui.v1.keybind.OneConfigKeybind"
 	},
 	"uiSharpening": 0.4,
+	"hudShortcutsKeybind": {
+		"class": "org.polyfrost.oneconfig.api.ui.v1.keybind.OneConfigKeybind"
+	},
 	"enableUISounds": true
 }

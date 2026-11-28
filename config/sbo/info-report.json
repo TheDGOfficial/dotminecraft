@@ -1,5 +1,5 @@
 {
-    "sboVersion": "0.7.2",
+    "sboVersion": "0.8.1-beta1",
     "mcVersion": "26.2",
     "failed": [],
     "suspects": [
@@ -8,11 +8,11 @@
             "mods": [
                 {
                     "id": "oneconfig",
-                    "version": "1.7.1"
+                    "version": "1.9.5"
                 },
                 {
                     "id": "nofrills",
-                    "version": "0.4.16"
+                    "version": "0.4.17"
                 }
             ]
         },
@@ -20,24 +20,12 @@
             "target": "net.minecraft.client.renderer.entity.EntityRenderer",
             "mods": [
                 {
-                    "id": "sodium",
-                    "version": "0.9.2+mc26.2"
-                },
-                {
-                    "id": "birdaddon",
-                    "version": "0.0.14"
-                },
-                {
-                    "id": "odin",
-                    "version": "0.4.1"
+                    "id": "nofrills",
+                    "version": "0.4.17"
                 },
                 {
                     "id": "polydium",
-                    "version": "1.4.12"
-                },
-                {
-                    "id": "nofrills",
-                    "version": "0.4.16"
+                    "version": "1.4.23"
                 },
                 {
                     "id": "render-chest",
@@ -48,8 +36,20 @@
                     "version": "1.0.28"
                 },
                 {
+                    "id": "birdaddon",
+                    "version": "0.0.14"
+                },
+                {
+                    "id": "odin",
+                    "version": "0.4.1"
+                },
+                {
+                    "id": "sodium",
+                    "version": "0.9.4-beta.1+mc26.2"
+                },
+                {
                     "id": "entityculling",
-                    "version": "1.12.1"
+                    "version": "1.12.2"
                 },
                 {
                     "id": "darkutils",
@@ -69,16 +69,12 @@
             "target": "net.minecraft.client.gui.components.PlayerTabOverlay",
             "mods": [
                 {
-                    "id": "skyblocker",
-                    "version": "6.11.0+26.2"
-                },
-                {
                     "id": "darkutils",
                     "version": "1.6.0+26.2"
                 },
                 {
                     "id": "nofrills",
-                    "version": "0.4.16"
+                    "version": "0.4.17"
                 }
             ]
         }

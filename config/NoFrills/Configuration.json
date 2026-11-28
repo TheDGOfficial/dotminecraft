@@ -815,7 +815,7 @@
   "melodyMessage": {
     "msg": "/pc Melody Terminal start!",
     "progressMsg": "/pc Melody {percent}",
-    "enabled": true,
+    "enabled": false,
     "progress": true
   },
   "quickClose": {
@@ -1359,5 +1359,16 @@
   "customTitleContainer": {
     "scale": 1.0,
     "gridPrecision": 5
+  },
+  "legionElement": {
+    "scale": 1.0,
+    "gridPrecision": 5
+  },
+  "bobbinTimeElement": {
+    "scale": 1.0,
+    "gridPrecision": 5
+  },
+  "noSlayerBossParticles": {
+    "enabled": false
   }
 }
